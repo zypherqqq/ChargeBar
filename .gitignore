@@ -1,0 +1,11 @@
+/*.exe
+/*.pdb
+/target/
+/bin/
+/obj/
+/.vs/
+*.user
+*.tmp
+settings.json
+alerts.json
+samples.tsv

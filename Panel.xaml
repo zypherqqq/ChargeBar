@@ -1,0 +1,190 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ChargeBar"
+    AllowsTransparency="True" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="Manual"
+    ShowInTaskbar="False" SizeToContent="Height" Width="400" Background="Transparent"
+    Topmost="True" FontFamily="Segoe UI" FontSize="14" Foreground="#F4F5FA"
+    TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="SliderLine" TargetType="RepeatButton">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Grid Background="Transparent">
+                            <Border CornerRadius="2" Margin="-1,0" Height="4" VerticalAlignment="Center" Background="{TemplateBinding Background}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="IsMoveToPointEnabled" Value="True"/>
+            <Setter Property="IsSnapToTickEnabled" Value="True"/>
+            <Setter Property="TickFrequency" Value="1"/>
+            <Setter Property="SmallChange" Value="1"/>
+            <Setter Property="LargeChange" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Name="Surface" Background="Transparent">
+                            <Track x:Name="PART_Track" VerticalAlignment="Center" Height="28">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderLine}" Command="Slider.DecreaseLarge" Background="#67E2BD"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="16" Height="22">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Grid Background="Transparent">
+                                                    <Ellipse Width="16" Height="16" Fill="#F2F6FB"/>
+                                                    <Ellipse Width="8" Height="8" Fill="#208770"/>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderLine}" Command="Slider.IncreaseLarge" Background="#4A5261"/>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.35"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#BCC5D2"/>
+            <Setter Property="Padding" Value="9,8"/>
+            <Setter Property="Template">
+                <Setter.Value><ControlTemplate TargetType="Button">
+                    <Border Name="Plate" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate" Property="Background" Value="#30343E"/><Setter Property="Foreground" Value="White"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Plate" Property="Opacity" Value="0.63"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Plate" Property="Opacity" Value="0.45"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#F1F4FA"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value><ControlTemplate TargetType="CheckBox">
+                    <Border Background="Transparent" Padding="14,12">
+                        <DockPanel>
+                            <Border x:Name="Track" Width="38" Height="22" CornerRadius="11" Background="#48505D" DockPanel.Dock="Right">
+                                <Ellipse Name="Thumb" Width="16" Height="16" Fill="#F1F4FA" HorizontalAlignment="Left" Margin="3"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.48"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="HorizontalAlignment" TargetName="Thumb" Value="Right"/>
+                            <Setter TargetName="Track" Property="Background" Value="#67E2BD"/>
+                            <Setter TargetName="Thumb" Property="Fill" Value="#15352E"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="Opacity" Value="0.8"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border Background="#171A21" BorderBrush="#3A404C" BorderThickness="1" Margin="10" CornerRadius="19">
+        <Border.Effect><DropShadowEffect Color="Black" BlurRadius="18" ShadowDepth="3" Opacity=".34"/></Border.Effect>
+        <StackPanel Margin="15,17,15,10">
+            <DockPanel Margin="5,0,0,16" LastChildFill="True">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Name="Refresh" ToolTip="Обновить сейчас" AutomationProperties.Name="Обновить" FontSize="16" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Content="&#xE72C;"/>
+                    <Button Name="Settings" ToolTip="Настройки" AutomationProperties.Name="Настройки" FontSize="17" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Content="&#xE713;"/>
+                    <Button Name="Close" ToolTip="Свернуть" AutomationProperties.Name="Свернуть" FontSize="13" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Content="&#xE711;"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Name="Heading" FontWeight="SemiBold" FontSize="20" Text="Заряд устройств"/>
+                    <StackPanel Orientation="Horizontal" Margin="1,4,0,0">
+                        <Ellipse Name="Dot" Fill="#67E2BD" Width="6" Height="6" Margin="0,1,7,0"/>
+                        <TextBlock Name="Time" Foreground="#ADB6C6" FontSize="12" Text="Поиск устройств…"/>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+            <ScrollViewer Name="Scroll" MaxHeight="444" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Name="List"/>
+            </ScrollViewer>
+            <UniformGrid Name="Tabs" Columns="4" Margin="0,0,0,12" Visibility="Collapsed"/>
+            <ScrollViewer Name="Options" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel>
+               <StackPanel Name="Look">
+                <Border Background="#232731" CornerRadius="13" Padding="15,10,15,12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button Name="ResetSizes" Content="Сбросить" DockPanel.Dock="Right" FontSize="12" Foreground="#7EE5C5" Padding="6,6" ToolTip="Вернуть исходные размеры"/>
+                            <TextBlock Text="Размер на панели" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Border Background="#101217" CornerRadius="13" Padding="8,8" Margin="0,8,0,10" HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Name="Preview" HorizontalAlignment="Center" Height="32"/>
+                        </Border>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="36"/>
+                                <RowDefinition Height="36"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="71"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="55"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Значки" VerticalAlignment="Center"/>
+                            <Slider Grid.Column="1" Name="IconSize" AutomationProperties.Name="Размер значков" Minimum="10" Maximum="19"/>
+                            <TextBlock Grid.Column="2" Name="IconValue" TextAlignment="Right" VerticalAlignment="Center" FontSize="13" Foreground="#C8D2E0"/>
+                            <TextBlock Grid.Row="1" Text="Цифры" VerticalAlignment="Center"/>
+                            <Slider Grid.Row="1" Grid.Column="1" Name="TextSize" AutomationProperties.Name="Размер цифр" Minimum="7" Maximum="12"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Name="TextValue" TextAlignment="Right" VerticalAlignment="Center" FontSize="13" Foreground="#C8D2E0"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Background="#232731" CornerRadius="13" Margin="0,0,0,10">
+                    <StackPanel Name="NumberGroup">
+                        <CheckBox Name="Numbers" Content="Цифры под значками"/>
+                    </StackPanel>
+                </Border>
+               </StackPanel>
+               <StackPanel Name="Tray" Visibility="Collapsed">
+                <Border Background="#232731" CornerRadius="13" Margin="0,0,0,10">
+                    <StackPanel Name="TrayGroup">
+                        <CheckBox Name="Separate" Content="Наушники по отдельности"/>
+                    </StackPanel>
+                </Border>
+               </StackPanel>
+               <StackPanel Name="Alerts" Visibility="Collapsed"/>
+               <StackPanel Name="Power" Visibility="Collapsed">
+                <Border Background="#232731" CornerRadius="13" Margin="0,0,0,10">
+                    <StackPanel Name="PowerGroup">
+                        <CheckBox Name="Startup" Content="Запускать вместе с Windows"/>
+                    </StackPanel>
+                </Border>
+               </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+            <TextBlock Name="Hint" Foreground="#FF9FA2" FontSize="12" TextWrapping="Wrap"/>
+            <DockPanel Margin="6,4,0,0">
+                <Button Name="Exit" Content="Выйти" DockPanel.Dock="Right" ToolTip="Завершить ChargeBar" FontSize="12"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" ToolTip="ChargeBar 2.0  ·  Модуль BatteryHub 2.8  ·  GPL-3.0+">
+                    <Path Width="14" Height="15" Stretch="Uniform" Fill="#67E2BD" Data="M 10 0 L 1 10 L 7 10 L 5 17 L 15 6 L 9 6 Z"/>
+                    <TextBlock Text="ChargeBar" FontWeight="SemiBold" FontSize="12" Foreground="#C2CAD7" Margin="5,0,0,0"/>
+                    <TextBlock Text="  ·  Каждую минуту" FontSize="12" Foreground="#9CA7BA"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</Window>
